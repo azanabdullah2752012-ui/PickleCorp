@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #050505;
-  --color-foreground: #FAFAFA;
-  --color-subtle: #888888;
-  --color-border: #222222;
+  --color-background: #020617; /* Near-black with deep blue tint */
+  --color-surface: #0F172A; /* Very dark blue / charcoal-blue */
+  --color-foreground: #F8FAFC; /* Off-white */
+  --color-subtle: #94A3B8; /* Cool grey with blue tint */
+  --color-accent: #3B82F6; /* Primary blue */
+  --color-accent-light: #60A5FA; /* Bright blue highlights */
+  --color-accent-soft: #93C5FD; /* Soft light blue */
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --animate-pulse-fast: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -20,19 +23,19 @@
   }
   
   ::selection {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(59, 130, 246, 0.3); 
   }
 }
 
 @utility glass-panel {
-  background-color: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(59, 130, 246, 0.08); /* Subtle blue surface */
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.20); /* Blue borders */
   border-radius: 0.75rem;
 }
 
 @utility text-glow {
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
 }
 
 /* Custom scrollbar */
@@ -45,10 +48,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: rgba(59, 130, 246, 0.15); /* Strong active surface */
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--color-accent);
 }

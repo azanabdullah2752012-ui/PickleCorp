@@ -11,65 +11,21 @@ export type ScreenState = 'boot' | 'dashboard' | 'why_you' | 'agreement' | 'mess
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<ScreenState>('boot');
-  const [teslaMode, setTeslaMode] = useState(false);
-  const [pickleInput, setPickleInput] = useState('');
-  const [showPickleTerminal, setShowPickleTerminal] = useState(false);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Secret Keyboard command: typing "pickle"
-      if (e.key.length === 1 && e.key.match(/[a-zA-Z]/)) {
-        setPickleInput(prev => {
-          const next = (prev + e.key.toLowerCase()).slice(-6);
-          if (next === "pickle") {
-            setShowPickleTerminal(true);
-            setTimeout(() => setShowPickleTerminal(false), 5000);
-            return '';
-          }
-          return next;
-        });
-      }
-      
-      // Hidden shortcut 'T' for brief diagnostic
-      if (e.key === 'T' && e.shiftKey) {
-        console.log("INVENTION PROTOCOL: Think. Build. Test. Repeat.");
-        console.log("Tesla would probably approve.");
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   useEffect(() => {
     // Developer console message
     console.log("%cHey Thanvi.", "font-size: 16px; font-weight: bold; color: #fff;");
     console.log("%cYeah, you found the console. Congratulations.", "color: #ccc;");
-    console.log("%cNow stop inspecting the website and go think of a business idea. 😂", "color: #ff9900;");
+    console.log("%cNow stop inspecting the website and go think of a business idea. 😂", "color: #3B82F6;");
   }, []);
 
   return (
-    <div className={`min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4 sm:p-8 transition-colors duration-500 ${teslaMode ? 'shadow-[inset_0_0_150px_rgba(0,150,255,0.3)]' : ''}`}>
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4 sm:p-8 transition-colors duration-500">
       
       {/* Background ambient glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
-        <div className={`absolute w-[800px] h-[800px] rounded-full blur-3xl mix-blend-screen transition-colors duration-1000 ${teslaMode ? 'bg-blue-500/[0.05]' : 'bg-white/[0.02]'}`} />
+        <div className="absolute w-[1000px] h-[1000px] rounded-full blur-[120px] mix-blend-screen bg-[rgba(59,130,246,0.12)]" />
       </div>
-
-      {teslaMode && (
-        <div className="fixed inset-0 pointer-events-none z-50 animate-pulse-fast border-2 border-blue-500/20" />
-      )}
-
-      {showPickleTerminal && (
-        <div className="fixed inset-0 z-50 bg-black/95 flex flex-col items-start justify-center p-8 font-mono text-green-400">
-          <p>&gt; PICKLE PROTOCOL INITIALISING...</p>
-          <p className="mt-4">&gt; Searching company archives...</p>
-          <p className="mt-2">&gt; Founder memory recovered.</p>
-          <p className="mt-4 text-white">&gt; Company name: PICKLE CORP</p>
-          <p className="text-white">&gt; Business model: still missing</p>
-          <p className="text-white">&gt; Revenue: still ₹0</p>
-          <p className="text-white">&gt; Founders: still 2 idiots with ambition</p>
-        </div>
-      )}
 
       <main className="relative z-10 w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center min-h-[600px]">
         <AnimatePresence mode="wait">
@@ -77,17 +33,7 @@ function App() {
             <Screen1Boot onComplete={() => setCurrentScreen('dashboard')} />
           )}
           {currentScreen === 'dashboard' && (
-            <Screen2Dashboard 
-              onNext={() => setCurrentScreen('why_you')} 
-              onTeslaMode={() => {
-                setTeslaMode(true);
-                setTimeout(() => setTeslaMode(false), 3000);
-              }}
-              onPickleTerminal={() => {
-                setShowPickleTerminal(true);
-                setTimeout(() => setShowPickleTerminal(false), 5000);
-              }}
-            />
+            <Screen2Dashboard onNext={() => setCurrentScreen('why_you')} />
           )}
           {currentScreen === 'why_you' && (
             <Screen3WhyYou onNext={() => setCurrentScreen('agreement')} />
